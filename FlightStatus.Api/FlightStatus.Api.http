@@ -1,0 +1,25 @@
+@FlightStatus.Api_HostAddress = http://localhost:5000
+
+### On-Time flight (AeroTrack wins - newer timestamp)
+GET {{FlightStatus.Api_HostAddress}}/flights/status?flightNumber=BA123&date=2026-06-29
+
+### On-Time (both providers agree)
+GET {{FlightStatus.Api_HostAddress}}/flights/status?flightNumber=LH456&date=2026-06-29
+
+### Cancelled (AeroTrack only)
+GET {{FlightStatus.Api_HostAddress}}/flights/status?flightNumber=FR789&date=2026-06-29
+
+### Diverted (QuickFlight only)
+GET {{FlightStatus.Api_HostAddress}}/flights/status?flightNumber=EK001&date=2026-06-29
+
+### Unknown (no provider data)
+GET {{FlightStatus.Api_HostAddress}}/flights/status?flightNumber=XX999&date=2026-06-29
+
+### 400 - missing flightNumber
+GET {{FlightStatus.Api_HostAddress}}/flights/status?date=2026-06-29
+
+### 400 - invalid date format
+GET {{FlightStatus.Api_HostAddress}}/flights/status?flightNumber=BA123&date=29-06-2026
+
+### Health check
+GET {{FlightStatus.Api_HostAddress}}/health
