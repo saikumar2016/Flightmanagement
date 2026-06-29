@@ -1,0 +1,144 @@
+.status-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  max-width: 480px;
+  width: 100%;
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+  }
+
+  &__message {
+    color: #6b7280;
+    font-style: italic;
+    margin: 0 0 1rem;
+  }
+
+  &__times {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    padding: 1rem 0;
+    border-top: 1px solid #f0f0f0;
+    border-bottom: 1px solid #f0f0f0;
+    margin-bottom: 1rem;
+  }
+
+  &__aerotrack {
+    margin-bottom: 1rem;
+  }
+
+  &__footer {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: #9ca3af;
+    padding-top: 0.75rem;
+    border-top: 1px solid #f0f0f0;
+  }
+}
+
+.flight-id {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.flight-number {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  letter-spacing: 0.05em;
+}
+
+.flight-date {
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+// Status badge colour coding as per brief
+.status-badge {
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+
+  &.status--on-time {
+    background: #dcfce7;
+    color: #15803d;
+  }
+
+  &.status--delayed {
+    background: #fef3c7;
+    color: #b45309;
+  }
+
+  &.status--cancelled {
+    background: #fee2e2;
+    color: #b91c1c;
+  }
+
+  &.status--diverted {
+    background: #fee2e2;
+    color: #b91c1c;
+  }
+
+  &.status--unknown {
+    background: #f3f4f6;
+    color: #6b7280;
+  }
+}
+
+.time-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.time-label {
+  font-size: 0.75rem;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.time-value {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #1a1a2e;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.4rem 0;
+  border-bottom: 1px dashed #f0f0f0;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.detail-label {
+  font-size: 0.82rem;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.detail-value {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #1a1a2e;
+}
+
+.delay-reason {
+  color: #b45309;
+}

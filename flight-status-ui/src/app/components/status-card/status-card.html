@@ -1,0 +1,71 @@
+<div class="status-card">
+  <!-- Header -->
+  <div class="status-card__header">
+    <div class="flight-id">
+      <span class="flight-number">{{ result().flightNumber }}</span>
+      <span class="flight-date">{{ result().date }}</span>
+    </div>
+    <span class="status-badge" [class]="statusClass()">{{ statusLabel() }}</span>
+  </div>
+
+  <!-- Unknown / error message -->
+  @if (result().message) {
+    <p class="status-card__message">{{ result().message }}</p>
+  }
+
+  <!-- Times -->
+  @if (result().scheduledDeparture || result().scheduledArrival) {
+    <div class="status-card__times">
+      <div class="time-block">
+        <span class="time-label">Scheduled Departure</span>
+        <span class="time-value">{{ result().scheduledDeparture | date:'HH:mm' : 'UTC' }}</span>
+      </div>
+      @if (result().actualDeparture) {
+        <div class="time-block">
+          <span class="time-label">Actual Departure</span>
+          <span class="time-value">{{ result().actualDeparture | date:'HH:mm' : 'UTC' }}</span>
+        </div>
+      }
+      <div class="time-block">
+        <span class="time-label">Scheduled Arrival</span>
+        <span class="time-value">{{ result().scheduledArrival | date:'HH:mm' : 'UTC' }}</span>
+      </div>
+      @if (result().actualArrival) {
+        <div class="time-block">
+          <span class="time-label">Actual Arrival</span>
+          <span class="time-value">{{ result().actualArrival | date:'HH:mm' : 'UTC' }}</span>
+        </div>
+      }
+    </div>
+  }
+
+  <!-- AeroTrack-only fields — shown only when present -->
+  @if (result().terminal || result().gate || result().delayReason) {
+    <div class="status-card__aerotrack">
+      @if (result().terminal) {
+        <div class="detail-row">
+          <span class="detail-label">Terminal</span>
+          <span class="detail-value">{{ result().terminal }}</span>
+        </div>
+      }
+      @if (result().gate) {
+        <div class="detail-row">
+          <span class="detail-label">Gate</span>
+          <span class="detail-value">{{ result().gate }}</span>
+        </div>
+      }
+      @if (result().delayReason) {
+        <div class="detail-row">
+          <span class="detail-label">Delay Reason</span>
+          <span class="detail-value delay-reason">{{ result().delayReason }}</span>
+        </div>
+      }
+    </div>
+  }
+
+  <!-- Footer -->
+  <div class="status-card__footer">
+    <span>Source: <strong>{{ result().providerName }}</strong></span>
+    <span>Updated: {{ result().lastUpdatedUtc | date:'HH:mm \'UTC\'' : 'UTC' }}</span>
+  </div>
+</div>
